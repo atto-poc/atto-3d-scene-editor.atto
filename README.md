@@ -45,3 +45,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Scene graph, transform system, mesh store, renderer adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use parent-child transforms and dirty propagation; reject cycles; start with cubes and camera, serialize stable IDs; use maintained render adapter.
+
+### Executable acceptance workload
+Create 100 objects, reparent and move ancestor, compare world transforms to full recompute; test invalid mesh.
+
+### Formal obligations
+Acyclic hierarchy, finite transform and incremental equivalence. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Frame time, transform updates/sec and mesh memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
